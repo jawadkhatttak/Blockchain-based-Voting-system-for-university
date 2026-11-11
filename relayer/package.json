@@ -1,0 +1,40 @@
+{
+  "name": "@uni-voting/relayer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Submits anonymous Semaphore votes to the AnonymousVoting contract and pays the gas",
+  "type": "module",
+  "license": "MIT",
+  "config": {
+    "mongodbMemoryServer": {
+      "downloadDir": "../node_modules/.cache/mongodb-memory-server"
+    }
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "test": "node --test \"test/unit/**/*.test.ts\"",
+    "test:e2e": "node --test \"test/e2e/**/*.test.ts\"",
+    "reset:jobs": "node scripts/reset-jobs.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "ethers": "^6.17.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "mongodb": "^7.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@semaphore-protocol/group": "4.14.5",
+    "@semaphore-protocol/identity": "4.14.5",
+    "@semaphore-protocol/proof": "4.14.5",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "mongodb-memory-server": "^11.3.0",
+    "typescript": "^7.0.2"
+  }
+}

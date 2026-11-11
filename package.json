@@ -1,0 +1,24 @@
+{
+  "name": "uni-anonymous-voting",
+  "version": "0.1.0",
+  "private": true,
+  "description": "University blockchain-based anonymous e-voting (Semaphore V4, Ethereum Sepolia)",
+  "license": "MIT",
+  "workspaces": [
+    "contracts",
+    "relayer",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "test:contracts": "npm test -w @uni-voting/contracts",
+    "test:relayer": "npm test -w @uni-voting/relayer",
+    "test:backend": "npm test -w @uni-voting/backend",
+    "e2e": "node scripts/e2e.mjs",
+    "new-election": "node scripts/new-election.mjs"
+  }
+}

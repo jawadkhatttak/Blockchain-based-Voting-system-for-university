@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Typecheck, unit tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: |
+          npm run typecheck -w @uni-voting/relayer
+          npm run typecheck -w @uni-voting/backend
+          npm run typecheck -w @uni-voting/frontend
+      - name: Contract tests (real ZK proofs)
+        run: npm run test:contracts
+      - name: Relayer tests
+        run: npm run test:relayer
+      - name: Backend tests
+        run: npm run test:backend
+      - name: Frontend unit tests
+        run: npm test -w @uni-voting/frontend
+      - name: Frontend build
+        run: npm run build -w @uni-voting/frontend
+
+  e2e:
+    name: End-to-end (local chain + headless Chrome)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Full end-to-end run
+        run: npm run e2e
+        env:
+          BROWSER_PATH: /usr/bin/google-chrome
