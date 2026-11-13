@@ -9,7 +9,8 @@ const ISSUER = "uni-voting-backend";
 
 /**
  * Short-lived HS256 bearer tokens. Bearer (not cookies) because the frontend runs on another origin,
- * and it avoids CSRF entirely. The frontend keeps the token in memory only.
+ * and it avoids CSRF entirely. The frontend keeps the token in sessionStorage, which is cleared
+ * when the tab closes.
  *
  * The relayer never sees these tokens: a vote is sent without any session attached.
  */

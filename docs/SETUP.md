@@ -20,7 +20,7 @@ This is an npm workspaces monorepo. Run everything from the repository root.
 npm install
 npm run test:contracts     # 18 Hardhat tests with real ZK proofs (including the voting timer)
 npm run test:relayer       # 43 relayer unit tests (fake chain; job stores tested on real MongoDB in memory)
-npm run test:backend       # 26 backend unit tests (real MongoDB in memory, fake chain)
+npm run test:backend       # 27 backend unit tests (real MongoDB in memory, fake chain)
 npm test -w @uni-voting/frontend   # 10 frontend unit tests (identity backup, voter group, countdown)
 npm run e2e                # full local run, see below
 ```

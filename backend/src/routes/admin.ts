@@ -20,7 +20,10 @@ const listQuery = z.object({
 });
 const idsBody = z.object({ universityIds: universityIdListSchema }).strict();
 const rejectBody = z.object({ universityIds: universityIdListSchema, reason: z.string().trim().min(1).max(200) }).strict();
-const batchBody = z.object({ size: z.number().int().min(1).max(500).default(100) }).strict();
+// One addVoters transaction fits about 295 commitments under the 2^24 per-transaction gas cap
+// (measured on the Osaka hardfork), so batches are capped at 250 to leave a safety margin.
+const MAX_BATCH = 250;
+const batchBody = z.object({ size: z.number().int().min(1).max(MAX_BATCH).default(100) }).strict();
 const blockBody = z.object({ blocked: z.boolean() }).strict();
 const transactionsQuery = z.object({
   status: z.enum(["queued", "submitted", "confirmed", "failed"]).optional(),

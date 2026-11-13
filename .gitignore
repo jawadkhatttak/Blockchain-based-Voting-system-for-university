@@ -20,3 +20,6 @@ build/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Thesis drafts and templates (private, not part of the code)
+Thesis/

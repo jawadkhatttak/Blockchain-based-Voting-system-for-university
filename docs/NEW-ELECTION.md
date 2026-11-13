@@ -20,8 +20,8 @@ Old identity backup files **won't work** in the new election. Each election has 
       this. The frontend can keep running.
 - [ ] **Admin wallet has Sepolia ETH.** About 0.007 ETH for the deployment, plus some for adding
       candidates and voters later. Check the balance in MetaMask.
-- [ ] **Relayer wallet has Sepolia ETH.** By default it stops accepting votes below 0.005 ETH
-      (`MIN_BALANCE_ETH` in `relayer/.env`).
+- [ ] **Relayer wallet has Sepolia ETH.** It stops accepting votes below
+      `MIN_BALANCE_ETH` in `relayer/.env` (0.02 ETH by default; you can lower it, e.g. to 0.005).
 - [ ] **You know your Hardhat keystore password.** The one you set with
       `npx hardhat keystore set ...`.
 - [ ] **You've chosen the election name.** It's stored on-chain and can't be changed later.

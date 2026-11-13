@@ -165,7 +165,7 @@ It's an npm workspaces monorepo: run every command from the root.
 | --- | --- |
 | `npm run test:contracts` | 18 contract tests, including the voting timer |
 | `npm run test:relayer` | 43 relayer tests (job stores tested on real MongoDB in memory) |
-| `npm run test:backend` | 26 backend tests |
+| `npm run test:backend` | 27 backend tests |
 | `npm test -w @uni-voting/frontend` | 10 frontend unit tests |
 | `npm run e2e` | 21 end-to-end tests: local chain, real services, headless browser |
 | `npm run new-election -- --name "..."` | Start a fresh election |

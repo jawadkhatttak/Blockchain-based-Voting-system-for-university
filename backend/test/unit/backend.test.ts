@@ -221,6 +221,14 @@ describe("admin: approve -> batch -> on-chain -> sync", () => {
     assert.equal(r.status, 409);
   });
 
+  it("caps batch size at 250 (one addVoters transaction fits about 295 commitments)", async () => {
+    const be = await start();
+    const admin = await be.loginAdmin();
+    const r = await be.call("POST", "/api/admin/batches", { size: 251 }, admin);
+    assert.equal(r.status, 400);
+    assert.equal(r.body.error.code, "INVALID_REQUEST");
+  });
+
   it("won't create batches after voting has opened", async () => {
     const be = await start();
     const admin = await be.loginAdmin();

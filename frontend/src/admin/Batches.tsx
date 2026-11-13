@@ -114,8 +114,8 @@ export function Batches() {
           ) : (
             <form className="row" style={{ alignItems: "flex-end" }} onSubmit={(e) => { e.preventDefault(); prepare(); }}>
               <div style={{ width: 160 }}>
-                <Field label="Batch size" htmlFor="size" hint="Up to 500">
-                  <input id="size" className="input" type="number" min={1} max={500} value={size} onChange={(e) => setSize(Math.max(1, Math.min(500, Number(e.target.value) || 1)))} />
+                <Field label="Batch size" htmlFor="size" hint="Up to 250">
+                  <input id="size" className="input" type="number" min={1} max={250} value={size} onChange={(e) => setSize(Math.max(1, Math.min(250, Number(e.target.value) || 1)))} />
                 </Field>
               </div>
               <Button type="submit" variant="primary" disabled={awaiting === 0} loading={busy === "prepare"}>Prepare batch</Button>
