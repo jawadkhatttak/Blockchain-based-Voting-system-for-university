@@ -1,14 +1,14 @@
 {
   "network": "sepolia",
   "chainId": 11155111,
-  "anonymousVoting": "0x80C5f24F09a558F2A3fb17B1D1559e5004f09f57",
-  "deployBlock": 12109181,
-  "deployTx": "0x8cbd5aee37be0b2e15bcb005661839948751ee8806b767c102b79126fe91fd70",
+  "anonymousVoting": "0x77E61e545d34121d7D8807E729D5E5BE79aC0461",
+  "deployBlock": 12131395,
+  "deployTx": "0xfb50d76cb11961bfe74ebd952087571b5ea0f930a665e2041ec3516f671d75bf",
   "semaphore": "0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245",
   "semaphoreStartBlock": 11928413,
-  "groupId": "7",
-  "scope": "71405202465915049322088849503281600007153804712892504570307040564638805946366",
+  "groupId": "9",
+  "scope": "67095704409592156787666988734020581846916048102474861586675393259225420461540",
   "admin": "0xdF4A070B8493a129d81F47E3AD4eaca399eed1Fb",
   "electionName": "Student Council Election 2026",
-  "deployedAt": "2026-11-11T03:48:27.930Z"
+  "deployedAt": "2026-11-14T06:42:51.656Z"
 }

@@ -13,6 +13,7 @@ Code, install the *Markdown Preview Mermaid Support* extension and open the Mark
 | [Component reference](COMPONENTS.md) | Contract rules, relayer pipeline, backend endpoints, frontend pages |
 | [Setup, testing and deployment](SETUP.md) | Installing, configuring, testing, deploying, troubleshooting |
 | [Starting a new election](NEW-ELECTION.md) | Resetting for a demo or a real election |
+| [Hosting a demo](DEPLOYMENT.md) | Vercel + Render setup so others can open the demo on their phones |
 | [Roadmap](ROADMAP.md) | Missing features and ideas for contributors |
 
 Start with **1**, then read **3** for the student journey. **4** is the reference for "why was this

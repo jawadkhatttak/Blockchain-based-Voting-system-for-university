@@ -1,0 +1,81 @@
+# Render Blueprint: the backend and the relayer as two free web services.
+# Render → New → Blueprint → select this repository. Values marked `sync: false` are secrets or
+# URLs you enter in the Render dashboard; they are never stored in the repository.
+# See docs/DEPLOYMENT.md for the full walkthrough.
+
+envVarGroups:
+  - name: uni-voting-shared
+    envVars:
+      # Same random token in both services: lets the backend read relayer job status.
+      - key: RELAYER_MONITOR_TOKEN
+        generateValue: true
+
+services:
+  - type: web
+    name: uni-voting-backend
+    runtime: node
+    plan: free
+    region: singapore # choose the region closest to your MongoDB Atlas cluster
+    buildCommand: npm ci --omit=dev --workspace @uni-voting/backend --no-audit --no-fund
+    startCommand: npm start --workspace @uni-voting/backend
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: uni-voting-shared
+      - key: NODE_VERSION
+        value: "24"
+      - key: TRUST_PROXY
+        value: "1" # behind Render's proxy: rate limits use the real client IP
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        sync: false # e.g. University-Election (keep it different from the relayer's)
+      - key: MOCK_UNIVERSITY_DB
+        value: mock_university
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RPC_URL
+        sync: false
+      - key: DEPLOYMENT_FILE
+        value: ../contracts/deployments/sepolia.json
+      - key: EXPECTED_CHAIN_ID
+        value: "11155111"
+      - key: LOG_CHUNK_SIZE
+        value: "10" # Alchemy free plan limit for eth_getLogs
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URL, e.g. https://uni-voting.vercel.app
+      - key: RELAYER_URL
+        sync: false # the relayer's Render URL, e.g. https://uni-voting-relayer.onrender.com
+
+  - type: web
+    name: uni-voting-relayer
+    runtime: node
+    plan: free
+    region: singapore # same region as the backend
+    buildCommand: npm ci --omit=dev --workspace @uni-voting/relayer --no-audit --no-fund
+    startCommand: npm start --workspace @uni-voting/relayer
+    # No healthCheckPath: the relayer's /health deliberately answers 503 when its wallet is low on
+    # funds, and Render would then treat the whole service as down.
+    envVars:
+      - fromGroup: uni-voting-shared
+      - key: NODE_VERSION
+        value: "24"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: RPC_URL
+        sync: false
+      - key: RELAYER_PRIVATE_KEY
+        sync: false
+      - key: DEPLOYMENT_FILE
+        value: ../contracts/deployments/sepolia.json
+      - key: EXPECTED_CHAIN_ID
+        value: "11155111"
+      - key: STORE
+        value: mongo
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: relayer
+      - key: MIN_BALANCE_ETH
+        value: "0.005"
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URL

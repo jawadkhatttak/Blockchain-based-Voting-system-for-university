@@ -181,6 +181,7 @@ It's an npm workspaces monorepo: run every command from the root.
 | [Component reference](docs/COMPONENTS.md) | Contract rules, relayer pipeline, backend endpoints, frontend pages |
 | [Setup, testing and deployment](docs/SETUP.md) | Local and Sepolia setup, configuration, troubleshooting |
 | [Starting a new election](docs/NEW-ELECTION.md) | Reset for a demo or a real vote |
+| [Hosting a demo](docs/DEPLOYMENT.md) | Put the prototype online (Vercel + Render) for supervisors and examiners |
 | [Roadmap](docs/ROADMAP.md) | Missing features and ideas for contributors |
 
 ## Status and limitations
