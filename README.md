@@ -169,6 +169,7 @@ It's an npm workspaces monorepo: run every command from the root.
 | `npm test -w @uni-voting/frontend` | 10 frontend unit tests |
 | `npm run e2e` | 21 end-to-end tests: local chain, real services, headless browser |
 | `npm run new-election -- --name "..."` | Start a fresh election |
+| `npm run demo:public` | Run the system with a public link for phones ([guide](docs/DEPLOYMENT.md)) |
 
 ## Documentation
 
@@ -181,7 +182,7 @@ It's an npm workspaces monorepo: run every command from the root.
 | [Component reference](docs/COMPONENTS.md) | Contract rules, relayer pipeline, backend endpoints, frontend pages |
 | [Setup, testing and deployment](docs/SETUP.md) | Local and Sepolia setup, configuration, troubleshooting |
 | [Starting a new election](docs/NEW-ELECTION.md) | Reset for a demo or a real vote |
-| [Hosting a demo](docs/DEPLOYMENT.md) | Put the prototype online (Vercel + Render) for supervisors and examiners |
+| [Hosting a demo](docs/DEPLOYMENT.md) | A public link from your laptop (`npm run demo:public`), or Vercel + Render |
 | [Roadmap](docs/ROADMAP.md) | Missing features and ideas for contributors |
 
 ## Status and limitations

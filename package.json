@@ -19,6 +19,7 @@
     "test:relayer": "npm test -w @uni-voting/relayer",
     "test:backend": "npm test -w @uni-voting/backend",
     "e2e": "node scripts/e2e.mjs",
-    "new-election": "node scripts/new-election.mjs"
+    "new-election": "node scripts/new-election.mjs",
+    "demo:public": "node scripts/demo-public.mjs"
   }
 }

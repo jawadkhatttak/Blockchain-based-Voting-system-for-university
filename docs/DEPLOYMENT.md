@@ -1,9 +1,63 @@
-# Hosting a demo (Vercel + Render)
+# Hosting a demo
 
-This puts the prototype online with permanent HTTPS links, so supervisors and examiners can open it
-on their own phones. It's a **demonstration deployment**: it uses the Sepolia testnet, the
-simulated university accounts, and free hosting plans. It is not a production university
-deployment; see the thesis's path-to-production section and [ROADMAP.md](ROADMAP.md) for that.
+Two ways to let supervisors and examiners open the prototype on their own phones, on any network:
+
+| | Option 1: public link from your laptop | Option 2: cloud hosting |
+| --- | --- | --- |
+| Command / setup | `npm run demo:public` | Vercel + Render accounts |
+| Account or card needed | **No** | Render asks for a card, even for its free plan |
+| Address | new `https://….trycloudflare.com` each run | permanent |
+| Laptop must stay on | yes | no |
+
+Both are **demonstration deployments**: Sepolia testnet, simulated university accounts. Neither is a
+production university deployment; see the thesis's path-to-production section and
+[ROADMAP.md](ROADMAP.md) for that.
+
+## Option 1: public link from your laptop (no account, no card)
+
+This runs the system on your computer exactly as usual and opens a free
+[Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/)
+to it, so it gets a public HTTPS address.
+
+**One-time setup:** download `cloudflared-windows-amd64.exe` from
+[Cloudflare's releases page](https://github.com/cloudflare/cloudflared/releases/latest), rename it
+to `cloudflared.exe` and put it in `%USERPROFILE%\.local\bin` (create the folder if needed). On
+macOS or Linux, install `cloudflared` with your package manager. Your normal `backend/.env`,
+`relayer/.env` and `frontend/.env.local` (Sepolia settings) are used as they are.
+
+**Each time:** stop any backend, relayer or frontend you started yourself, then from the repository
+root run:
+
+```bash
+npm run demo:public
+```
+
+It builds the site, starts the backend and relayer, and prints a box like this:
+
+```
+================================================================
+  Public demo address (works on any phone or network):
+
+    https://some-random-words.trycloudflare.com
+...
+```
+
+Open that address on any phone. Stop everything with **Ctrl+C**.
+
+How it works: the site is served on port 5173 and forwards `/api/…` to the backend and
+`/relayer/…` to the relayer, so a single public address serves everything and no CORS or URL
+settings need changing. The services are told they're behind two local proxies (`TRUST_PROXY=2`),
+so their rate limits still see each visitor separately.
+
+Things to know:
+- The address is **new every run**. Start it before the presentation and share the address then.
+- Your laptop must stay on and online; if it sleeps, the link stops working.
+- Quick tunnels are free and meant for testing and demos, with no uptime guarantee. Keep the local
+  setup (`localhost:5173`) as a backup.
+- The admin pages need MetaMask, so use the admin area on the laptop (`http://localhost:5173` or
+  the public address). Students can use phones.
+
+## Option 2: cloud hosting (Vercel + Render)
 
 | Part | Host | Plan | URL you'll get |
 | --- | --- | --- | --- |
@@ -16,7 +70,7 @@ deployment; see the thesis's path-to-production section and [ROADMAP.md](ROADMAP
 The repository already contains the configuration: [`render.yaml`](../render.yaml) for the two
 Render services and [`frontend/vercel.json`](../frontend/vercel.json) for Vercel.
 
-## Before you start
+### Before you start
 
 - [ ] **Push the latest code to GitHub** (`git push`). Both hosts deploy from your GitHub
       repository, including `contracts/deployments/sepolia.json`, which tells them the contract
@@ -32,11 +86,13 @@ Render services and [`frontend/vercel.json`](../frontend/vercel.json) for Vercel
       strong password. It's acceptable for a testnet demo; remove the entry after your viva if
       you like.
 
-## Step 1: Render (backend and relayer)
+### Step 1: Render (backend and relayer)
 
 1. Sign in at [render.com](https://render.com) with your GitHub account.
 2. **New → Blueprint**, select your repository. Render reads `render.yaml` and shows two services,
-   `uni-voting-backend` and `uni-voting-relayer`.
+   `uni-voting-backend` and `uni-voting-relayer`. Render asks for a payment card before it creates
+   Blueprint services (and sometimes for single free services too), to check you're a real person.
+   If you don't want to add one, use Option 1.
 3. Fill in the values it asks for:
 
    | Service | Variable | Value |
@@ -61,7 +117,7 @@ Render services and [`frontend/vercel.json`](../frontend/vercel.json) for Vercel
 
    If the relayer says `fundsLow`, send its wallet some Sepolia ETH.
 
-## Step 2: Vercel (frontend)
+### Step 2: Vercel (frontend)
 
 1. Sign in at [vercel.com](https://vercel.com) with your GitHub account.
 2. **Add New → Project**, import your repository.
@@ -83,7 +139,7 @@ Render services and [`frontend/vercel.json`](../frontend/vercel.json) for Vercel
 These values are built into the site. If you change one later, redeploy the frontend
 (**Deployments → … → Redeploy**).
 
-## Step 3: Connect them
+### Step 3: Connect them
 
 Back in Render, open each service → **Environment**:
 
@@ -95,7 +151,7 @@ Back in Render, open each service → **Environment**:
 Save. Render restarts the services with the new values. To also use the hosted services from your
 local frontend, separate origins with a comma: `https://uni-voting.vercel.app,http://localhost:5173`.
 
-## Step 4: Test it
+### Step 4: Test it
 
 Open the Vercel URL on your phone (mobile data is fine):
 
@@ -106,7 +162,7 @@ Open the Vercel URL on your phone (mobile data is fine):
 - [ ] Voting with a backup file works, and the vote appears on the Transactions page and on
       Sepolia Etherscan.
 
-## Before a presentation
+## Before a presentation (Option 2)
 
 - **Wake the services up 5 minutes before.** Free Render services sleep after 15 minutes without
   traffic, and the first request then takes 30–60 seconds. Open both `/health` URLs and the site
@@ -114,7 +170,7 @@ Open the Vercel URL on your phone (mobile data is fine):
 - Check the relayer wallet still has Sepolia ETH (relayer `/health`).
 - Keep the local setup ready on your laptop as a backup.
 
-## Starting a fresh election on the hosted demo
+## Starting a fresh election on the hosted demo (Option 2)
 
 The hosted services use the same Atlas database and the same `sepolia.json` as your local setup:
 
@@ -125,7 +181,7 @@ The hosted services use the same Atlas database and the same `sepolia.json` as y
    services automatically and they pick up the new contract.
 3. Continue with the election set-up in [NEW-ELECTION.md](NEW-ELECTION.md).
 
-## Notes
+## Notes (Option 2)
 
 - **Updates:** every `git push` to `main` redeploys all three automatically.
 - **Free-plan limits:** Render gives 750 free instance hours per month per account. Two services
