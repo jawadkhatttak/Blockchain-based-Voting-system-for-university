@@ -24,6 +24,8 @@ crypto wallet or ETH.
 ## Contents
 
 - [Features](#features)
+- [Not an ordinary project](#not-an-ordinary-project)
+- [How it compares with other approaches](#how-it-compares-with-other-approaches)
 - [Screenshots](#screenshots)
 - [How it works](#how-it-works)
 - [Quick start](#quick-start)
@@ -57,6 +59,92 @@ crypto wallet or ETH.
 - Only registered students can vote, and each can vote **once** (Semaphore nullifiers).
 - Votes can't be altered: the candidate is sealed inside the proof.
 - No votes after the deadline. Results are read from the chain, not from a university database.
+
+## Not an ordinary project
+
+This is not a clone of an existing voting app, and not a classroom demo that only works on the
+author's laptop. It is a **working election system** that is built to be used in real time:
+
+- **A complete election lifecycle.** Registration, admin approval, the on-chain voter list, a timed
+  voting window that opens and closes automatically, and public results. Nothing is mocked inside
+  the voting path: real zero-knowledge proofs are generated in the browser and verified by a real
+  smart contract.
+- **Built for people who are not crypto users.** Students never install a wallet or hold ETH. They
+  load a backup file, pick a candidate and vote. The relayer pays the fees.
+- **Tested like a product.** 119 automated tests, including 21 end-to-end tests that drive a headless
+  browser through real anonymous votes. It has also been run on the Sepolia testnet with MongoDB
+  Atlas.
+- **Ready to host.** Deployment config for Vercel and Render, a one-command public demo link, and a
+  one-command reset for each new election ([docs/NEW-ELECTION.md](docs/NEW-ELECTION.md)).
+
+What separates it from a prototype today is a short, honest list: real university login (SSO) in
+place of the simulated one, and a mainnet or L2 deployment instead of a testnet. Both are listed in
+[Status and limitations](#status-and-limitations) and the roadmap.
+
+## How it compares with other approaches
+
+Most published systems get one or two of the properties a university election needs. This project
+was designed around six of them:
+
+| Code | Property | Meaning |
+| --- | --- | --- |
+| C1 | Anonymous eligibility | A voter proves they are on the roll without revealing who they are |
+| C2 | One vote each | Double voting is blocked by the protocol, not by trust |
+| C3 | No wallet | Voters need no crypto account or funds |
+| C4 | Identity kept apart | No single party can link a person to a ballot |
+| C5 | Public check | Anyone can verify the result |
+| C6 | Admin tools | Timed phases, approvals and monitoring for the people running the election |
+
+| Approach | C1 | C2 | C3 | C4 | C5 | C6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Helios 2.0 (2009) | No: voters known to server | n/s | Yes | Partly: trustees decrypt | Yes | n/s |
+| Estonian i-voting (2014) | n/s | n/s | Yes | n/s | No: not end-to-end verifiable | n/s |
+| Voatz (2020) | n/s | n/s | Yes | Claimed; side channel found | No public security model | n/s |
+| Swiss Post (2019) | n/s | n/s | Yes | Verifiable shuffle | Broken by trapdoor | n/s |
+| Pakistan iVOTE | n/s | Registration per voter | Yes | No: no ballot secrecy | No audit trail | n/s |
+| Open Vote Network (2017) | n/s | Enforced by contract | **No**: Ethereum accounts | Yes, unless all others collude | Yes | Small scale |
+| ElectAnon (2023) | Yes: Semaphore | Implied by Semaphore | n/s | Yes | Yes | Timed phases |
+| MACI | n/s | Unique key each | **No**: Ethereum key | Yes: coordinator decrypts | Yes | Run by operator |
+| zkVoting (2024) | n/s | n/s | n/s | Yes | Yes | n/s |
+| **This system** | **Yes** | **Yes** | **Yes** | **Yes, within the protocol** | **Yes** | **Yes** |
+
+*n/s = not stated in the source consulted. No entry was filled in from other knowledge. The full
+comparison is in Chapter 2 of the thesis.*
+
+**What the table shows**
+
+- **Easier to use.** Helios, Estonian i-voting and Voatz need no wallet, but they don't give anonymous
+  eligibility or a public check. The blockchain systems (Open Vote Network, MACI) give a public
+  check, but make every voter hold an Ethereum account. This system is the only one that has no
+  wallet for the voter *and* a public check.
+- **More efficient to run.** Eligibility is one Semaphore proof, built in the browser and checked
+  by the contract. There is no per-voter key ceremony, no trustee decryption round and no
+  coordinator to wait for, so an election needs only the contract, the relayer and the backend.
+- **More secure where it counts.** Eligibility, one-vote-each and identity separation are enforced
+  by the protocol, not by trusting an operator. The backend knows who registered but never sees
+  votes. The relayer and the chain see votes but not voters. Compare that with Helios (the server
+  knows the voters), MACI (the coordinator can decrypt), or Voatz (a side channel was found).
+
+**Where it is honest about its limits.** Ballots here are public on-chain; only the voter is
+hidden. Helios and MACI already offer ballot secrecy and this system does not yet. That is the
+planned next step, not a hidden gap (see below).
+
+### Room to grow: ballot secrecy and larger elections
+
+The design leaves room for the features that bigger elections need:
+
+- **Ballot secrecy.** The roadmap includes encrypted ballots with [MACI](docs/ROADMAP.md), which
+  also adds coercion resistance. This would address the main weakness in the comparison above.
+- **Bigger electorates.** Voters are a Semaphore group, and Semaphore is built for large groups. Batch
+  uploads of voters, one contract per election, and deploying to a low-fee network are the main
+  steps from one university to many.
+- **Voting stays simple.** Ballot secrecy changes what happens *behind* the vote, not what the
+  voter does. The relayer pays fees today and can keep doing so, so a voter would still just load
+  their identity, choose, and submit, with no wallet and no sign-in. The aim is that stronger
+  privacy does not make voting harder.
+
+These are plans, not shipped features, and the claims in this README about the current system
+are limited to what is implemented and tested.
 
 ## Screenshots
 
@@ -132,7 +220,7 @@ To use the system yourself, locally or on Sepolia with MongoDB Atlas, follow
 | Demo student accounts and an admin | `npm run seed:university -w @uni-voting/backend` and `npm run create-admin -w @uni-voting/backend -- admin` |
 | Start | `npm start -w @uni-voting/backend` · `npm start -w @uni-voting/relayer` · `npm run dev -w @uni-voting/frontend` |
 
-Demo students are `BCS-2022-001` to `BCS-2022-012`, password `Student@2026`.
+Demo students are `S1` to `S12` (not case-sensitive), password `demo123`.
 
 ## Running an election
 
